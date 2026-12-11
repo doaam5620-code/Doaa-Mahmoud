@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doaa Mahmoud | Personal Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pink: #d98eaa;
+      --pink-dark: #bd6e8d;
+      --pink-light: #fcecf2;
+      --cream: #fffafc;
+      --text: #493943;
+      --muted: #897782;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    /* Navigation */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 250, 252, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #f4e3eb;
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--pink-dark);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--pink-dark);
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 590px;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at 90% 15%, #f9dce8 0, transparent 28%),
+        linear-gradient(135deg, #fffafc, #fcecf2);
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 760px;
+      padding: 90px 0;
+    }
+
+    .eyebrow {
+      color: var(--pink-dark);
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(48px, 8vw, 82px);
+      line-height: 1.12;
+      margin: 20px 0;
+    }
+
+    h1 span {
+      color: var(--pink-dark);
+    }
+
+    .hero p {
+      max-width: 590px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    .btn {
+      padding: 13px 25px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: 0.3s;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--pink-dark);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #a95779;
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--pink-dark);
+      color: var(--pink-dark);
+    }
+
+    .btn-outline:hover {
+      background: var(--pink-light);
+    }
+
+    /* General sections */
+
+    section {
+      padding: 85px 0;
+      scroll-margin-top: 75px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .about-art {
+      min-height: 300px;
+      border-radius: 25px;
+      background: linear-gradient(145deg, #f8dce8, #fff0f5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--pink-dark);
+      font-family: 'Playfair Display', serif;
+      font-size: 65px;
+      box-shadow: 0 15px 40px #bd6e8d18;
+    }
+
+    .about-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* Skills */
+
+    .skills {
+      background: #fff3f7;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: white;
+      padding: 28px 22px;
+      border-radius: 18px;
+      border: 1px solid #f5e2ea;
+      transition: 0.3s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 30px #bd6e8d15;
+    }
+
+    .skill-icon {
+      font-size: 30px;
+      margin-bottom: 13px;
+    }
+
+    .skill-card h3 {
+      margin-bottom: 8px;
+      font-size: 17px;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Projects */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #f2e2e9;
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .project-art {
+      height: 190px;
+      background: linear-gradient(135deg, #f8dce8, #fef4f7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 55px;
+    }
+
+    .project-info {
+      padding: 24px;
+    }
+
+    .project-info p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 10px 0;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--pink-light);
+      color: var(--pink-dark);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 12px;
+      margin: 5px 4px 0 0;
+    }
+
+    /* Contact */
+
+    .contact {
+      background: #fff3f7;
+      text-align: center;
+    }
+
+    .contact p {
+      color: var(--muted);
+      margin: 10px auto 25px;
+    }
+
+    .email-link {
+      color: var(--pink-dark);
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Responsive design */
+
+    @media (max-width: 750px) {
+      .nav-links {
+        gap: 12px;
+        font-size: 11px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-art {
+        min-height: 220px;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .logo {
+        font-size: 19px;
+      }
+
+      .nav-links {
+        gap: 9px;
+        font-size: 10px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+    }
+
+    /* Reveal animation */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav class="container">
+      <a href="#home" class="logo">Doaa.</a>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Home -->
+
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="eyebrow">Welcome to my portfolio</div>
+
+        <h1>
+          Hello, I'm<br>
+          <span>Doaa Mahmoud.</span>
+        </h1>
+
+        <p>
+          MIS Student | Future Data Analyst | Creative Thinker.
+          I love learning new technologies, exploring ideas,
+          and turning knowledge into meaningful projects.
+        </p>
+
+        <div class="buttons">
+          <a href="#projects" class="btn btn-primary">
+            Explore My Work
+          </a>
+
+          <a href="#contact" class="btn btn-outline">
+            Contact Me
+          </a>
+
+          <a href="cv.pdf" class="btn btn-outline" download>
+            Download My CV ↓
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">Get to know me</div>
+          <h2>About Me</h2>
+          <p>A little introduction about who I am.</p>
+        </div>
+
+        <div class="about-grid reveal">
+          <div class="about-art">DM ♡</div>
+
+          <div class="about-text">
+            <h3>Curious Mind, Ambitious Heart.</h3>
+
+            <p>
+              My name is Doaa Mahmoud. I am an MIS student
+              passionate about technology, business, and
+              continuous learning.
+            </p>
+
+            <p>
+              I enjoy exploring new skills, solving problems,
+              working with data, and developing creative ideas.
+            </p>
+
+            <p>
+              My goal is to keep growing, gain practical
+              experience, and build a successful career
+              in the technology and business world.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+
+    <section class="skills" id="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">What I'm learning</div>
+          <h2>My Skills</h2>
+          <p>Technologies and abilities I'm developing.</p>
+        </div>
+
+        <div class="skills-grid">
+
+          <div class="skill-card reveal">
+            <div class="skill-icon">📊</div>
+            <h3>Microsoft Excel</h3>
+            <p>Working with spreadsheets and organizing data.</p>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon">📈</div>
+            <h3>Data Analysis</h3>
+            <p>Learning to understand data and discover insights.</p>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon">💻</div>
+            <h3>Programming</h3>
+            <p>Exploring programming fundamentals and logic.</p>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon">🌐</div>
+            <h3>Web Development</h3>
+            <p>Learning HTML, CSS, and JavaScript.</p>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon">🤖</div>
+            <h3>Artificial Intelligence</h3>
+            <p>Exploring AI tools and modern technologies.</p>
+          </div>
+
+          <div class="skill-card reveal">
+            <div class="skill-icon">✨</div>
+            <h3>Communication</h3>
+            <p>Developing teamwork and communication abilities.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">My journey</div>
+          <h2>My Projects</h2>
+          <p>Ideas and projects I'm exploring.</p>
+        </div>
+
+        <div class="projects-grid">
+
+          <article class="project-card reveal">
+            <div class="project-art">🎓</div>
+
+            <div class="project-info">
+              <h3>Academic Registration System</h3>
+
+              <p>
+                A university system project designed to
+                organize student information, courses,
+                and academic registration.
+              </p>
+
+              <span class="tag">C++</span>
+              <span class="tag">Database</span>
+              <span class="tag">MIS</span>
+              <span class="tag">In Progress</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-art">📊</div>
+
+            <div class="project-info">
+              <h3>Student Performance Dashboard</h3>
+
+              <p>
+                A data analysis project idea to explore
+                student performance, grades, and results
+                through interactive reports.
+              </p>
+
+              <span class="tag">Excel</span>
+              <span class="tag">Power BI</span>
+              <span class="tag">Analytics</span>
+              <span class="tag">Project Idea</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-art">🌸</div>
+
+            <div class="project-info">
+              <h3>Personal Portfolio Website</h3>
+
+              <p>
+                A personal website created to introduce
+                my background, skills, learning journey,
+                and projects using web technologies.
+              </p>
+
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+
+    <section class="contact" id="contact">
+      <div class="container reveal">
+        <div class="eyebrow">Let's connect</div>
+
+        <h2 style="font-family: 'Playfair Display', serif;
+                   font-size: 40px;">
+          Let's Create Something Great.
+        </h2>
+
+        <p>
+          I'm always open to learning, collaboration,
+          and new opportunities.
+        </p>
+
+        <a href="mailto:doaam5620@gmail.com"
+           class="btn btn-primary">
+          Say Hello
+        </a>
+
+        <p style="margin-top: 20px;">
+          <a href="mailto:doaam5620@gmail.com" class="email-link">
+            doaam5620@gmail.com
+          </a>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Doaa Mahmoud. Made with ♡</p>
+  </footer>
+
+  <script>
+    // Update the year automatically
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    // Show elements when scrolling
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12
+    });
+
+    document.querySelectorAll(".reveal").forEach((element) => {
+      observer.observe(element);
+    });
+  </script>
+
+</body>
+</html>
